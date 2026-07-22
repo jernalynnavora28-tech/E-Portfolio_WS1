@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="home" class="hero">
+        <div id="navbar">
+            <img class="logo" src="Logo.jpg" alt="Logo">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="hero-content">
+            <h1 id="hero-heading">Welcome to My Web Portfolio</h1>
+            <p>Where you can learn more about my journey and projects.</p>
+            <button id="theme-toggle-btn" onclick="toggleTheme()">Switch to Dark Mode</button>
+        </div>
+    </section>
+
+    <section id="profile" class="profile-section">
+        <div class="profile-card">
+            <img class="profile-pic" src="Profile.jpg" alt="Profile Picture">
+            <h2>Jernalyn B. Navora</h2>
+            <p class="title">Student in Information Technology</p>
+            <p class="bio">Mainly focused on hardware repair and technical support.</p>
+            <div class="social-links">
+                <a href="#">GitHub</a>
+            </div>
+            
+            <button id="personal-info-btn" onclick="togglePersonalInfo()">Show Personal Info</button>
+            <div id="personal-info-details" style="display: none; margin-top: 15px;">
+                <p><strong>Course:</strong> Bachelor of Science in Information Technology</p>
+                <p><strong>Specialization:</strong> Technical Support & Hardware Repair</p>
+                <p><strong>Status:</strong> Active IT Student</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="content-section">
+        <h2>About Me</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>I am a student pursuing a degree in Information Technology to help others with technical issues and hardware repairs.</p>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight-item">
+                    <h3>Experience in Hardware Repair</h3>
+                    <p>Fixing and repairing various hardware components and devices.</p>
+                </div>
+                <div class="highlight-item">
+                    <h3>Projects Completed</h3>
+                    <p>My projects are still related to my studies as a student in Information Technology.</p>
+                </div>
+                <div class="highlight-item">
+                    <h3>Satisfied Clients</h3>
+                    <p>My clients are family and friends who have benefited from my technical support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="content-section">
+        <h2>Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>Frontend Development</h3>
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>Responsive Design</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Hardware Repair</h3>
+                <ul>
+                    <li>PC Troubleshooting</li>
+                    <li>Laptop Repair</li>
+                    <li>Component Replacement</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Tools & Technologies</h3>
+                <ul>
+                    <li>Git / GitHub</li>
+                    <li>VS Code</li>
+                    <li>Figma</li>  
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Other Skills</h3>
+                <ul>
+                    <li>Problem Solving</li>
+                    <li>Team Collaboration</li>
+                    <li>Project Management</li>
+                    <li>Communication</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="content-section">
+        <h2>Featured Projects</h2>
+        <p>Here are some of the projects I've worked on:</p>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">Parking Assignment System</div>
+                <h3>Parking Assignment System</h3>
+                <p>A system designed to organize and assign parking slots efficiently for users and staff, improving convenience and reducing conflicts.</p>
+                <div class="project-tags">
+                    <span class="tag">NetBeans</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">phpMyAdmin</span>
+                    <span class="tag">Node.js</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">Local Clinic Management System</div>
+                <h3>Local Clinic Management System</h3>
+                <p>A clinic-focused management solution that helps streamline patient records, appointments, and daily administrative tasks.</p>
+                <div class="project-tags">
+                    <span class="tag">PhpMyAdmin</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">InfinityTree</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="content-section contact-section">
+        <h2>Contact Me</h2>
+        <p>It would be helpful to reach out if you have any questions or opportunities.</p>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    
+                    <p>
+                        <a href="mailto:jernalynnavora28@gmail.com?subject=Inquiry%20from%20Portfolio&body=Hi%20Jernalyn," target="_blank">
+                            jernalynnavora28@gmail.com
+                        </a>
+                    </p>
+                    
+                </div>
+                <div class="contact-item">
+                    <h3>Phone</h3>
+                    <p><a href="tel:09105311390">09105311390</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>Location</h3>
+                    <p>Bario Cinco, Banga, South Cotabato</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Social Media</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Jernalyn B Navora. All rights reserved.</p>
+        <p>Designed & Built by the biggest tambay.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
