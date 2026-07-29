@@ -4,224 +4,164 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jernalyn B. Navora | Portfolio</title>
-    <!-- Google Fonts for Modern Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<!-- Requirement: Use onload event -->
 <body onload="handlePageLoad()">
 
-    <!-- Top Navigation Bar -->
-    <nav id="navbar" aria-label="Main navigation">
+    <!-- Fixed Header Navigation -->
+    <header class="navbar">
         <div class="nav-container">
-            <a class="logo-link" href="#home" aria-label="Home">
-                <img class="logo" src="Logo.jpg" alt="Logo">
+            <!-- Brand Logo Image -->
+            <a href="#home" class="logo-link">
+                <img src="Logo.jpg" alt="Jernalyn Navora Logo" class="nav-logo">
             </a>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <!-- Requirement: Button that changes page theme (Light/Dark Mode) & onclick event -->
-            <button id="theme-toggle-btn" type="button" onclick="toggleTheme()">🌙 Dark Mode</button>
+
+            <!-- Main Navigation Links -->
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button id="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
         </div>
-    </nav>
+    </header>
 
     <!-- Hero Banner Section -->
-    <header id="home" class="hero">
-        <div class="hero-wrapper">
-            <div class="hero-badge">IT & Technical Support Specialist</div>
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">IT & Hardware Specialist</span>
             <h1 id="hero-heading">Building practical tech and support solutions.</h1>
-            <p>Explore my experience in IT, hardware repair, and web development through real projects and updates.</p>
+            <p>Exploring hardware repair, technical support, and web development through practical projects.</p>
             
-            <!-- Interactive Controls Bar -->
-            <div class="interactive-bar">
-                <!-- Requirement: Button to change heading text (innerText) -->
-                <button type="button" class="btn-control" onclick="changeHeadingText()">✏️ Update Heading Text</button>
-                
-                <!-- Requirement: onchange event & style modification -->
+            <!-- Dynamic Controls -->
+            <div class="controls-bar">
+                <button type="button" class="btn-control" onclick="changeHeadingText()">✏️ Toggle Heading</button>
                 <select id="heading-style-select" class="select-control" onchange="modifyHeadingStyle(this)">
-                    <option value="default">Default Heading Color</option>
-                    <option value="red">Red Accent Color</option>
-                    <option value="blue">Blue Accent Color</option>
+                    <option value="default">Default Style</option>
+                    <option value="red">Red Accent</option>
+                    <option value="blue">Blue Accent</option>
                     <option value="highlight">Yellow Highlight</option>
                 </select>
             </div>
         </div>
-    </header>
+    </section>
 
-    <main class="page-shell">
-        <!-- Profile Card Section -->
-        <section id="profile" class="profile-section">
-            <article class="profile-card">
-                <div class="profile-header">
-                    <img class="profile-pic" src="Profile.jpg" alt="Profile Picture">
-                    <div class="profile-copy">
-                        <h2>Jernalyn B. Navora</h2>
-                        <p class="title">Student in Information Technology</p>
-                        <p class="bio">Mainly focused on hardware repair and technical support.</p>
-                        <div class="social-links">
-                            <a href="#" target="_blank" rel="noopener">GitHub</a>
-                        </div>
-                    </div>
-                </div>
+    <!-- Main Content Container -->
+    <main class="container">
 
-                <!-- Requirement: Button that displays personal information via window.alert() when clicked -->
-                <div class="info-action-wrapper">
-                    <button type="button" class="btn-primary" onclick="displayPersonalInfo()">👤 Show Personal Information</button>
-                </div>
-            </article>
+        <!-- Profile Section -->
+        <section id="profile" class="profile-card">
+            <img class="profile-img" src="Profile.jpg" alt="Jernalyn B. Navora">
+            <div class="profile-info">
+                <h2>Jernalyn B. Navora</h2>
+                <p class="subtitle">Information Technology Student</p>
+                <p>Focused on computer hardware repair, PC troubleshooting, and full-stack solutions.</p>
+                <button class="btn-primary" onclick="displayPersonalInfo()">👤 Show Personal Information</button>
+            </div>
         </section>
 
         <!-- About Section -->
-        <section id="about" class="content-section">
-            <div class="section-header">
-                <h2>About Me</h2>
-                <p>I am a student pursuing a degree in Information Technology to help others with technical issues and hardware repairs.</p>
-            </div>
-            <div class="highlights-grid">
-                <article class="highlight-item">
-                    <div class="icon-box">🔧</div>
+        <section id="about" class="section">
+            <h2 class="section-title">About Me</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon">🔧</div>
                     <h3>Hardware Repair</h3>
-                    <p>Fixing and repairing various hardware components and devices.</p>
-                </article>
-                <article class="highlight-item">
-                    <div class="icon-box">💻</div>
-                    <h3>Project Experience</h3>
-                    <p>Building practical systems that match my studies and support local users.</p>
-                </article>
-                <article class="highlight-item">
-                    <div class="icon-box">🤝</div>
-                    <h3>Customer Care</h3>
-                    <p>Helping family and friends with fast, friendly technical support.</p>
-                </article>
+                    <p>Diagnosing and fixing computer hardware components, laptops, and peripherals.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">💻</div>
+                    <h3>System Development</h3>
+                    <p>Designing practical system solutions for local clinics and management needs.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">🤝</div>
+                    <h3>Technical Support</h3>
+                    <p>Assisting users with fast, reliable software and hardware troubleshooting.</p>
+                </div>
             </div>
         </section>
 
         <!-- Skills Section -->
-        <section id="skills" class="content-section">
-            <div class="section-header">
-                <h2>Skills</h2>
-            </div>
-            <div class="skills-grid">
-                <article class="skill-card">
-                    <h3>Frontend Development</h3>
-                    <ul>
-                        <li>HTML</li>
-                        <li>CSS</li>
+        <section id="skills" class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Frontend & Web</h3>
+                    <ul class="tag-list">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
                         <li>JavaScript</li>
                         <li>Responsive Design</li>
                     </ul>
-                </article>
-                <article class="skill-card">
-                    <h3>Hardware Repair</h3>
-                    <ul>
+                </div>
+                <div class="card">
+                    <h3>Hardware & Systems</h3>
+                    <ul class="tag-list">
                         <li>PC Troubleshooting</li>
-                        <li>Laptop Repair</li>
-                        <li>Component Replacement</li>
+                        <li>Component Assembly</li>
+                        <li>MySQL</li>
+                        <li>Node.js / Express</li>
                     </ul>
-                </article>
-                <article class="skill-card">
-                    <h3>Tools & Technologies</h3>
-                    <ul>
-                        <li>Git / GitHub</li>
-                        <li>VS Code</li>
-                        <li>Figma</li>
-                    </ul>
-                </article>
-                <article class="skill-card">
-                    <h3>Soft Skills</h3>
-                    <ul>
-                        <li>Problem Solving</li>
-                        <li>Team Collaboration</li>
-                        <li>Project Management</li>
-                        <li>Communication</li>
-                    </ul>
-                </article>
+                </div>
             </div>
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="content-section">
-            <div class="section-header">
-                <h2>Featured Projects</h2>
-                <p>Here are some of the projects I have delivered.</p>
-            </div>
-            <div class="projects-grid">
-                <article class="project-card">
-                    <div class="project-image">
-                        <span>Parking Assignment System</span>
+        <section id="projects" class="section">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="grid-2">
+                <div class="card project-card">
+                    <h3>Parking Assignment System</h3>
+                    <p>An automated assignment system built to streamline slot allocations and manage parking databases efficiently.</p>
+                    <div class="tags">
+                        <span class="tag">NetBeans</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Node.js</span>
                     </div>
-                    <div class="project-details">
-                        <h3>Parking Assignment System</h3>
-                        <p>A system designed to organize and assign parking slots efficiently for users and staff, improving convenience and reducing conflicts.</p>
-                        <div class="project-tags">
-                            <span class="tag">NetBeans</span>
-                            <span class="tag">MySQL</span>
-                            <span class="tag">phpMyAdmin</span>
-                            <span class="tag">Node.js</span>
-                        </div>
+                </div>
+                <div class="card project-card">
+                    <h3>Local Clinic Management System</h3>
+                    <p>A web-based clinical portal designed for doctors and staff to manage patient records and schedules.</p>
+                    <div class="tags">
+                        <span class="tag">PHP</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">phpMyAdmin</span>
                     </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-image">
-                        <span>Local Clinic Management System</span>
-                    </div>
-                    <div class="project-details">
-                        <h3>Local Clinic Management System</h3>
-                        <p>A clinic-focused management solution that helps streamline patient records, appointments, and daily administrative tasks.</p>
-                        <div class="project-tags">
-                            <span class="tag">PhpMyAdmin</span>
-                            <span class="tag">MySQL</span>
-                            <span class="tag">InfinityTree</span>
-                        </div>
-                    </div>
-                </article>
+                </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="content-section">
-            <div class="contact-card-wrapper">
-                <div class="section-header">
-                    <h2>Contact Me</h2>
-                    <p>If you have questions or opportunities, feel free to reach out.</p>
+        <section id="contact" class="section">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="grid-3">
+                <div class="card center-text">
+                    <div class="icon">✉️</div>
+                    <h4>Email</h4>
+                    <a href="mailto:jernalynnavora28@gmail.com">jernalynnavora28@gmail.com</a>
                 </div>
-                <div class="contact-grid">
-                    <article class="contact-item">
-                        <div class="contact-icon">✉️</div>
-                        <h3>Email</h3>
-                        <a href="mailto:jernalynnavora28@gmail.com?subject=Inquiry%20from%20Portfolio&body=Hi%20Jernalyn,">jernalynnavora28@gmail.com</a>
-                    </article>
-                    <article class="contact-item">
-                        <div class="contact-icon">📞</div>
-                        <h3>Phone</h3>
-                        <a href="tel:09105311390">09105311390</a>
-                    </article>
-                    <article class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <h3>Location</h3>
-                        <p>Bario Cinco, Banga, South Cotabato</p>
-                    </article>
-                    <article class="contact-item">
-                        <div class="contact-icon">🌐</div>
-                        <h3>Social</h3>
-                        <a href="#" class="social-link">GitHub</a>
-                    </article>
+                <div class="card center-text">
+                    <div class="icon">📞</div>
+                    <h4>Phone</h4>
+                    <p>09105311390</p>
+                </div>
+                <div class="card center-text">
+                    <div class="icon">📍</div>
+                    <h4>Location</h4>
+                    <p>Banga, South Cotabato</p>
                 </div>
             </div>
         </section>
+
     </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <p>&copy; 2026 Jernalyn B Navora. All rights reserved.</p>
-        <p class="sub-footer">Designed & Built by the biggest tambay.</p>
+        <p>&copy; 2026 Jernalyn B. Navora. All rights reserved.</p>
     </footer>
 
     <script src="script.js"></script>
