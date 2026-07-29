@@ -1,14 +1,8 @@
-﻿/**
- * Executes automatically when the page completes loading (body onload).
- */
 function handlePageLoad() {
     alert("Welcome to Jernalyn B. Navora's IT Portfolio!");
     applySavedTheme();
 }
 
-/**
- * Checks localStorage for user's theme choice and applies it.
- */
 function applySavedTheme() {
     const savedTheme = localStorage.getItem('portfolio-theme');
     const themeBtn = document.getElementById('theme-btn');
@@ -22,9 +16,6 @@ function applySavedTheme() {
     }
 }
 
-/**
- * Toggles between Light and Dark mode on button click.
- */
 function toggleTheme() {
     document.body.classList.toggle('dark-mode');
     const isDark = document.body.classList.contains('dark-mode');
@@ -34,9 +25,6 @@ function toggleTheme() {
     if (themeBtn) themeBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
 }
 
-/**
- * Changes the hero heading content using innerText.
- */
 function changeHeadingText() {
     const heading = document.getElementById('hero-heading');
     if (!heading) return;
@@ -47,10 +35,6 @@ function changeHeadingText() {
     heading.innerText = (heading.innerText === originalText) ? updatedText : originalText;
 }
 
-/**
- * Modifies inline element styles when dropdown selection changes (onchange).
- * @param {HTMLSelectElement} selectElement - The select menu element passed using 'this'.
- */
 function modifyHeadingStyle(selectElement) {
     const heading = document.getElementById('hero-heading');
     if (!heading || !selectElement) return;
@@ -72,9 +56,6 @@ function modifyHeadingStyle(selectElement) {
     }
 }
 
-/**
- * Displays personal details using window.alert().
- */
 function displayPersonalInfo() {
     const info = "NAME: Jernalyn B. Navora\n" +
                  "COURSE: Bachelor of Science in Information Technology\n" +
