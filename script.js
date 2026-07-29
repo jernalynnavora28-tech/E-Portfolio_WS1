@@ -1,92 +1,53 @@
-// ==========================================
-// 1. Reusable Functions & Event Triggers
-// ==========================================
+﻿function setThemeButtonLabel() {
+    const button = document.getElementById('theme-toggle-btn');
+    if (!button) return;
 
-function logDebug(message) {
-    console.log("[Debug Log]: " + message);
+    const isDark = document.body.classList.contains('dark-mode');
+    button.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
 }
 
-function displayWelcome() {
-    logDebug("Displaying welcome message.");
-    window.alert("Welcome to Jernalyn B. Navora's Web Portfolio! Feel free to explore my projects and skills.");
-}
-
-function changeHeroHeading() {
-    logDebug("Attempting to change hero heading text.");
-    const mainHeading = document.getElementById("hero-heading");
-    if (mainHeading) {
-        mainHeading.innerText = "Empowering Tech & Hardware Solutions";
-        mainHeading.style.color = "#114a74"; 
-        logDebug("Hero heading text and color updated successfully.");
+function applyStoredTheme() {
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+    } else {
+        document.body.classList.remove('dark-mode');
     }
+    setThemeButtonLabel();
 }
 
 function toggleTheme() {
-    logDebug("Toggling page theme (Light/Dark Mode).");
-    const body = document.body;
-    body.classList.toggle("dark-mode");
-    
-    const themeBtn = document.getElementById("theme-toggle-btn");
-    if (body.classList.contains("dark-mode")) {
-        themeBtn.innerText = "Switch to Light Mode";
-        logDebug("Theme switched to Dark Mode.");
-    } else {
-        themeBtn.innerText = "Switch to Dark Mode";
-        logDebug("Theme switched to Light Mode.");
-    }
-}
-
-function togglePersonalInfo() {
-    logDebug("Toggling personal information display.");
-    const infoDiv = document.getElementById("personal-info-details");
-    const infoBtn = document.getElementById("personal-info-btn");
-    
-    if (infoDiv.style.display === "none" || infoDiv.style.display === "") {
-        infoDiv.style.display = "block";
-        infoBtn.innerText = "Hide Personal Info";
-        logDebug("Personal information details are now visible.");
-    } else {
-        infoDiv.style.display = "none";
-        infoBtn.innerText = "Show Personal Info";
-        logDebug("Personal information details are now hidden.");
-    }
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+    setThemeButtonLabel();
 }
 
 function initNavigationScroll() {
-    logDebug("Initializing navigation scroll behavior.");
-    const navLinks = document.querySelectorAll("#navbar a[href^='#']");
-    const navbar = document.getElementById("navbar");
+    const navLinks = document.querySelectorAll('#navbar a[href^="#"]');
+    const navbar = document.getElementById('navbar');
 
     navLinks.forEach((link) => {
-        link.addEventListener("click", (event) => {
-            const targetId = link.getAttribute("href");
-            if (!targetId || targetId === "#") return;
+        link.addEventListener('click', (event) => {
+            const targetId = link.getAttribute('href');
+            if (!targetId || targetId === '#') return;
 
             const targetSection = document.querySelector(targetId);
             if (!targetSection) return;
 
             event.preventDefault();
-
             const navbarHeight = navbar ? navbar.offsetHeight : 0;
-            const targetPosition = targetSection.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 12;
+            const targetPosition = targetSection.getBoundingClientRect().top + window.pageYOffset - navbarHeight - 20;
 
             window.scrollTo({
                 top: targetPosition,
-                behavior: "smooth"
+                behavior: 'smooth'
             });
         });
     });
 }
 
-// ==========================================
-// 2. Window Event Listeners
-// ==========================================
-
-window.onload = function() {
-    logDebug("Portfolio page loaded successfully.");
-    
-    displayWelcome();
-    
-    setTimeout(changeHeroHeading, 4000);
+window.addEventListener('DOMContentLoaded', () => {
+    applyStoredTheme();
     initNavigationScroll();
-};
+});
