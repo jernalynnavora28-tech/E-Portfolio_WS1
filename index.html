@@ -10,7 +10,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<!-- Requirement: Use onload event -->
+<body onload="handlePageLoad()">
+
     <!-- Top Navigation Bar -->
     <nav id="navbar" aria-label="Main navigation">
         <div class="nav-container">
@@ -24,6 +26,7 @@
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <!-- Requirement: Button that changes page theme (Light/Dark Mode) & onclick event -->
             <button id="theme-toggle-btn" type="button" onclick="toggleTheme()">🌙 Dark Mode</button>
         </div>
     </nav>
@@ -34,6 +37,20 @@
             <div class="hero-badge">IT & Technical Support Specialist</div>
             <h1 id="hero-heading">Building practical tech and support solutions.</h1>
             <p>Explore my experience in IT, hardware repair, and web development through real projects and updates.</p>
+            
+            <!-- Interactive Controls Bar -->
+            <div class="interactive-bar">
+                <!-- Requirement: Button to change heading text (innerText) -->
+                <button type="button" class="btn-control" onclick="changeHeadingText()">✏️ Update Heading Text</button>
+                
+                <!-- Requirement: onchange event & style modification -->
+                <select id="heading-style-select" class="select-control" onchange="modifyHeadingStyle(this)">
+                    <option value="default">Default Heading Color</option>
+                    <option value="red">Red Accent Color</option>
+                    <option value="blue">Blue Accent Color</option>
+                    <option value="highlight">Yellow Highlight</option>
+                </select>
+            </div>
         </div>
     </header>
 
@@ -53,14 +70,18 @@
                     </div>
                 </div>
 
-                <details class="personal-info" open>
-                    <summary>Personal Info</summary>
-                    <div class="info-content">
-                        <p><strong>Course:</strong> Bachelor of Science in Information Technology</p>
-                        <p><strong>Specialization:</strong> Technical Support & Hardware Repair</p>
-                        <p><strong>Status:</strong> Active IT Student</p>
-                    </div>
-                </details>
+                <!-- Requirement: Button that displays personal information when clicked -->
+                <div class="info-action-wrapper">
+                    <button type="button" class="btn-primary" onclick="displayPersonalInfo()">👤 Show Personal Information</button>
+                </div>
+
+                <!-- Personal Info Output Display -->
+                <div id="personal-info-display" class="personal-info-card" style="display: none;">
+                    <h3>Personal Information</h3>
+                    <p><strong>Course:</strong> Bachelor of Science in Information Technology</p>
+                    <p><strong>Specialization:</strong> Technical Support & Hardware Repair</p>
+                    <p><strong>Status:</strong> Active IT Student</p>
+                </div>
             </article>
         </section>
 
