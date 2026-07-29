@@ -118,19 +118,21 @@ function modifyHeadingStyle(selectElement) {
 }
 
 /**
- * Reusable Function: Displays personal info when button is clicked.
+ * Reusable Function: Displays personal information directly in a window alert.
  */
 function displayPersonalInfo() {
-    const infoDisplay = document.getElementById('personal-info-display');
-    if (!infoDisplay) return;
+    logDebug("Display personal info triggered via window.alert()");
 
-    if (infoDisplay.style.display === 'none' || infoDisplay.style.display === '') {
-        infoDisplay.style.display = 'block';
-        logDebug("Personal info container displayed");
-    } else {
-        infoDisplay.style.display = 'none';
-        logDebug("Personal info container hidden");
-    }
+    const infoText = "NAME: Jernalyn B. Navora\n" +
+                     "COURSE: Bachelor of Science in Information Technology\n" +
+                     "SPECIALIZATION: Technical Support & Hardware Repair\n" +
+                     "STATUS: Active IT Student\n" +
+                     "LOCATION: Bario Cinco, Banga, South Cotabato\n" +
+                     "EMAIL: jernalynnavora28@gmail.com\n" +
+                     "CONTACT: 09105311390";
+
+    // Requirement: Show personal information on a window.alert()
+    window.alert(infoText);
 }
 
 /**
