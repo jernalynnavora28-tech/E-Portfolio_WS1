@@ -1,10 +1,9 @@
-﻿/* --- Strict 4-Color Palette System --- */
-:root {
-    --clr-primary: #dc2626;     /* 1. Crimson Red */
-    --clr-secondary: #2563eb;   /* 2. Royal Blue */
-    --clr-bg: #f8fafc;          /* 3. Light Background */
-    --clr-surface: #ffffff;     /* Card Surface */
-    --clr-text: #0f172a;        /* 4. Dark Slate Text */
+﻿:root {
+    --clr-primary: #dc2626;     
+    --clr-secondary: #2563eb;   
+    --clr-bg: #f8fafc;          
+    --clr-surface: #ffffff;     
+    --clr-text: #0f172a;        
     --clr-subtle: #64748b;
     --border: rgba(15, 23, 42, 0.1);
     --shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
@@ -19,7 +18,6 @@ body.dark-mode {
     --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-/* Reset & Base Layout */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -39,7 +37,6 @@ a {
     text-decoration: none;
 }
 
-/* Header & Floating Navbar */
 .navbar {
     position: sticky;
     top: 0;
@@ -58,7 +55,6 @@ a {
     justify-content: space-between;
 }
 
-/* Brand Logo Styling */
 .logo-link {
     display: flex;
     align-items: center;
@@ -98,7 +94,6 @@ nav a:hover {
     cursor: pointer;
 }
 
-/* Hero Section */
 .hero {
     background: var(--clr-surface);
     border-bottom: 1px solid var(--border);
@@ -155,7 +150,6 @@ nav a:hover {
     padding: 2rem 1.5rem;
 }
 
-/* Profile Card */
 .profile-card {
     background: var(--clr-surface);
     border: 1px solid var(--border);
@@ -193,7 +187,6 @@ nav a:hover {
     cursor: pointer;
 }
 
-/* Grid & Cards */
 .section {
     margin-bottom: 3rem;
 }
@@ -235,7 +228,6 @@ nav a:hover {
     text-align: center;
 }
 
-/* Skills Tags */
 .tag-list {
     list-style: none;
     display: flex;
@@ -254,7 +246,6 @@ nav a:hover {
     color: var(--clr-secondary);
 }
 
-/* Footer */
 .footer {
     text-align: center;
     padding: 2rem 1rem;
